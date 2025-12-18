@@ -23,10 +23,9 @@ func _ready():
     # Calculate initial scale
     calculate_scale()
     
-    # Connect texture change signal in editor for real-time preview
-    if Engine.is_editor_hint():
-        if not texture_changed.is_connected(_on_texture_changed):
-            texture_changed.connect(_on_texture_changed)
+    if not texture_changed.is_connected(_on_texture_changed):
+        texture_changed.connect(_on_texture_changed)
+        
 
 ## Custom property list for displaying calculated scale values in the editor
 func _get_property_list():
