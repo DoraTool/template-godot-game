@@ -21,11 +21,10 @@ func _ready():
     # Initial scale calculation
     calculate_scale()
     
-    # In editor mode, listen for texture changes
-    if Engine.is_editor_hint():
-        # Connect texture change signal (if it exists)
-        if not texture_changed.is_connected(_on_texture_changed):
-            texture_changed.connect(_on_texture_changed)
+    # Connect texture change signal (if it exists)
+    if not texture_changed.is_connected(_on_texture_changed):
+        texture_changed.connect(_on_texture_changed)
+        
 
 # Get property list to allow scale property to be intercepted
 func _get_property_list():
